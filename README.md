@@ -38,13 +38,13 @@ If Rscript is not on PATH, pass its absolute path. The R stage fits the models f
 
 ## Publication figures
 
-The author-held 18 exports were not supplied in this chat. Copy them into `Figures/Publication/` using the exact filenames in `Figures/figure_register.csv`, or regenerate them using R:
+regenerate them using R:
 
 ```sh
 Rscript --vanilla Figure_Source/render_figures.R Results Figures/Publication
 ```
 
-The script renders six subjects in PDF, PNG and TIFF (PNG/TIFF at 360 dpi). Use publication-quality exports for submission; the archived analytical PNGs remain separate. Figure S1 is the flagged-observation sensitivity plot; Figure S2 is the model diagnostics; Figure S3 is the empirical resampling plot. The original figure stems are preserved for computational compatibility. Figures are supplied separately from the Word/PDF supplement; their captions are included at the end of S8.
+Figure S1 is the flagged-observation sensitivity plot; Figure S2 is the model diagnostics; Figure S3 is the empirical resampling plot. The original figure stems are preserved for computational compatibility. Figures are supplied separately from the Word/PDF supplement; their captions are included at the end of S8.
 
 ## Check package integrity
 
@@ -52,8 +52,3 @@ The script renders six subjects in PDF, PNG and TIFF (PNG/TIFF at 360 dpi). Use 
 python Analysis/check_package.py
 ```
 
-The checker verifies the shipped files against SHA256SUMS.txt and lists missing publication exports. Newly added publication figures are not part of the initial checksum manifest. After adding them and removing `Figures/Publication/ADD_FIGURES.txt`, regenerate the manifest using `python Analysis/check_package.py --refresh` and rerun the check.
-
-## Release and scope
-
-This package is assembled for author approval and journal preparation. It is not a record of a public release. Obtain approval for release of processed data and source-identifying fields, determine the licence and repository/access arrangements, and align the main manuscript's data availability statement before submission. Original field/source documents, internal correspondence and reviewer planning materials are intentionally excluded. The original internal archive should be preserved separately.
